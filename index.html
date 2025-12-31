@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Dos Letras</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .instructions {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .letters-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            min-height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letters-display {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .letter-box {
+            background: white;
+            color: #667eea;
+            width: 180px;
+            height: 180px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .letter-box:hover {
+            transform: scale(1.05);
+        }
+
+        .letter-label {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+
+        .letter {
+            font-size: 6rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .arrow {
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .placeholder-text {
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .instructions {
+                font-size: 1rem;
+            }
+
+            .letters-display {
+                gap: 30px;
+            }
+
+            .letter-box {
+                width: 120px;
+                height: 120px;
+            }
+
+            .letter {
+                font-size: 4rem;
+            }
+
+            .arrow {
+                font-size: 2rem;
+            }
+
+            button {
+                padding: 15px 40px;
+                font-size: 1.2rem;
+            }
+        }
+
+        .animation {
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎲 Juego de Dos Letras</h1>
+        <p class="instructions">
+            Forma una palabra que <strong>inicie</strong> con la primera letra y <strong>termine</strong> con la última letra.<br>
+            ¡Di la palabra en voz alta!
+        </p>
+
+        <div class="letters-container">
+            <div id="lettersDisplay" class="letters-display">
+                <p class="placeholder-text">Presiona el botón para generar las letras</p>
+            </div>
+        </div>
+
+        <button id="generateBtn" onclick="generateLetters()">Generar Letras</button>
+    </div>
+
+    <script>
+        // Todas las letras del alfabeto español para la primera letra
+        const firstLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'Ñ', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+        
+        // Letras que comúnmente finalizan palabras en español
+        // Vocales: a, e, i, o, u
+        // Consonantes comunes al final: n, r, s, l, d, z
+        const lastLetters = ['A', 'E', 'I', 'O', 'U', 'N', 'R', 'S', 'L', 'D', 'Z'];
+
+        function getRandomLetter(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        function generateLetters() {
+            const firstLetter = getRandomLetter(firstLetters);
+            const lastLetter = getRandomLetter(lastLetters);
+
+            const display = document.getElementById('lettersDisplay');
+            display.innerHTML = `
+                <div class="letter-box animation">
+                    <div class="letter-label">PRIMERA</div>
+                    <div class="letter">${firstLetter}</div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="letter-box animation">
+                    <div class="letter-label">ÚLTIMA</div>
+                    <div class="letter">${lastLetter}</div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
